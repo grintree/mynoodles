@@ -64,7 +64,9 @@ function uploadImage(localPath, folder) {
     const m = /\.([a-zA-Z0-9]{2,4})$/.exec(localPath.split('?')[0]);
     const ext = m ? m[1].toLowerCase() : 'jpg';
     const dir = folder === 'libs' ? 'libs' : 'dishes';
-    const cloudPath = dir + '/' + rand() + '.' + ext;
+    // PG 环境要求 cloudPath 第一段为 Bucket 名：{bucket}/dishes/xxx.jpg
+    const bucket = CONF.BUCKET || 'default';
+    const cloudPath = bucket + '/' + dir + '/' + rand() + '.' + ext;
 
     wx.cloud.uploadFile({
       cloudPath: cloudPath,

@@ -10,5 +10,8 @@
 module.exports = {
   ENV_ID: 'give-me-delicious-d6d9fg319756fb',
   GROUP: 'family',
+  // PG 模式云存储必须先建桶，且上传路径第一段是桶名。控制台创建的桶名默认用 default。
+  // 若你建桶时用了别的名字，把这里改成实际桶名。
+  BUCKET: 'default',
   ENABLE_CLOUD: true
 };
