@@ -23,9 +23,6 @@ Page({
     dishHit: 0,
     libHit: 0,
 
-    // 新材料表单用
-    libNames: [],
-
     sheet: '',
     // 新增菜品
     typeLabels: TYPE_LABELS,
@@ -34,6 +31,12 @@ Page({
     dishImg: '',       // 已选封面预览（本地临时路径或云 fileID）
     dishLocal: false,  // 当前 dishImg 是否为待上传的本地新图
     rows: [],
+    // 材料分类选择弹层
+    matPickerShow: false,
+    matPickIdx: -1,
+    pickCats: [],      // [{ cat, items: [{name, i, ch}] }]
+    pickItems: [],     // 当前分类下的材料
+    matCat: '',
     // 新增材料
     cats: CATS,
     units: UNITS,
@@ -64,9 +67,6 @@ Page({
     this.buildDishes(st);
     this.buildLib(st);
     this.setData({
-      libNames: st.lib.map(function (l) {
-        return l.name;
-      }),
       dishCount: st.dishes.length,
       libCount: st.lib.length
     });
@@ -232,7 +232,7 @@ Page({
       dishLocal: false,
       uploading: false,
       typeIndex: 0,
-      rows: [this.makeRow(0), this.makeRow(0), this.makeRow(0)]
+      rows: [this.emptyRow()]
     });
   },
 
@@ -248,17 +248,42 @@ Page({
       });
   },
 
-  makeRow(libIdx) {
-    const st = store.get();
-    const lib = st.lib[libIdx] || { name: '', unit: '' };
+  emptyRow() {
     return {
       k: 'r' + ++rowSeq,
-      idx: libIdx,
-      name: lib.name,
-      unit: lib.unit || '',
-      icon: L.libIcon(st.lib, lib.name),
+      idx: -1,
+      name: '',
+      unit: '',
+      icon: '',
+      ch: '',
       qty: ''
     };
+  },
+
+  // 材料选择弹层：按分类组织材料（只含有材料的分类，按固定顺序排）
+  buildPickCats(st) {
+    const map = {};
+    const order = [];
+    st.lib.forEach(function (l) {
+      if (!map[l.cat]) {
+        map[l.cat] = [];
+        order.push(l.cat);
+      }
+      map[l.cat].push({
+        name: l.name,
+        unit: l.unit || '',
+        i: L.libIcon(st.lib, l.name),
+        ch: String(l.name || '?').slice(0, 1)
+      });
+    });
+    order.sort(function (a, b) {
+      const ia = L.CAT_ORDER.indexOf(a);
+      const ib = L.CAT_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    return order.map(function (c) {
+      return { cat: c, items: map[c] };
+    });
   },
 
   onDishName(e) {
@@ -269,20 +294,71 @@ Page({
     this.setData({ typeIndex: Number(e.detail.value) });
   },
 
-  onMatChange(e) {
+  // 点击整行材料控件，打开分类选择弹层
+  openMatPicker(e) {
     const idx = Number(e.currentTarget.dataset.idx);
-    const libIdx = Number(e.detail.value);
     const st = store.get();
+    const cats = this.buildPickCats(st);
+    if (!cats.length) {
+      this.toast('材料库是空的，先加一样材料');
+      return;
+    }
+    const curName = this.data.rows[idx] && this.data.rows[idx].name;
+    let active = '';
+    if (curName) {
+      const cur = st.lib.filter(function (l) {
+        return l.name === curName;
+      })[0];
+      if (cur) active = cur.cat;
+    }
+    if (!active || !cats.some(function (c) { return c.cat === active; })) {
+      active = cats[0].cat;
+    }
+    const activeCat = cats.filter(function (c) {
+      return c.cat === active;
+    })[0];
+    this.setData({
+      matPickerShow: true,
+      matPickIdx: idx,
+      pickCats: cats,
+      matCat: active,
+      pickItems: activeCat ? activeCat.items : []
+    });
+  },
+
+  closeMatPicker() {
+    this.setData({ matPickerShow: false, matPickIdx: -1 });
+  },
+
+  switchMatCat(e) {
+    const cat = e.currentTarget.dataset.cat;
+    const hit = this.data.pickCats.filter(function (c) {
+      return c.cat === cat;
+    })[0];
+    this.setData({ matCat: cat, pickItems: hit ? hit.items : [] });
+  },
+
+  selectMat(e) {
+    const name = e.currentTarget.dataset.name;
+    const idx = this.data.matPickIdx;
+    const st = store.get();
+    const libIdx = st.lib.findIndex(function (l) {
+      return l.name === name;
+    });
+    if (libIdx < 0 || idx < 0 || !this.data.rows[idx]) {
+      this.closeMatPicker();
+      return;
+    }
     const lib = st.lib[libIdx];
-    if (!lib) return;
     const rows = this.data.rows.slice();
     rows[idx] = Object.assign({}, rows[idx], {
       idx: libIdx,
       name: lib.name,
       unit: lib.unit || '',
-      icon: L.libIcon(st.lib, lib.name)
+      icon: L.libIcon(st.lib, lib.name),
+      ch: String(lib.name || '?').slice(0, 1)
     });
-    this.setData({ rows: rows });
+    this.setData({ rows: rows, matPickerShow: false, matPickIdx: -1 });
   },
 
   onQtyInput(e) {
@@ -294,7 +370,7 @@ Page({
 
   addRow() {
     const rows = this.data.rows.slice();
-    rows.push(this.makeRow(0));
+    rows.push(this.emptyRow());
     this.setData({ rows: rows });
   },
 

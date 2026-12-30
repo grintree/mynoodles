@@ -135,26 +135,58 @@
 
     <view class="field">
       <text class="field-label">材料（用量留空 = 适量）</text>
-      <view class="matrow" wx:for="{{rows}}" wx:key="k">
-        <image class="mat-ic" src="{{item.icon}}" mode="aspectFit" />
-        <picker class="mat-picker" mode="selector" range="{{libNames}}" value="{{item.idx}}"
-                data-idx="{{index}}" bindchange="onMatChange">
-          <view class="mat-name">{{item.name}}</view>
-          <text class="picker-arrow">▾</text>
-        </picker>
+      <view class="matrow" wx:for="{{rows}}" wx:key="k" style="margin-bottom: 20px; margin-top: 10px">
+        <view class="mat-picker mat-pick" data-idx="{{index}}" bindtap="openMatPicker"
+              hover-class="mat-pick-hover" hover-stay-time="60">
+          <image wx:if="{{item.icon}}" class="mat-ic" src="{{item.icon}}" mode="aspectFill" />
+          <view wx:else class="mat-ic mat-ic-ph {{item.name ? 'is-name' : ''}}" style="display: none">
+            <text>{{item.name ? item.ch : '＋'}}</text>
+          </view>
+          <text class="mat-name {{item.name ? '' : 'mat-ph'}}" style="padding-left: 10px; font-size: 15px">{{item.name || '点击选择材料'}}</text>
+          <text class="picker-arrow mat-arrow">▾</text>
+        </view>
         <view class="qwrap">
           <input class="qwrap-input" type="digit" value="{{item.qty}}" data-idx="{{index}}"
                  bindinput="onQtyInput" placeholder="用量" placeholder-class="ph" />
-          <text class="qwrap-unit">{{item.unit}}</text>
+          <text class="qwrap-unit">{{item.unit || '—'}}</text>
         </view>
         <view class="mat-del" data-idx="{{index}}" bindtap="delRow">×</view>
       </view>
-      <view class="btn ghost small" bindtap="addRow">＋ 添加一行</view>
+      <view class="btn ghost small" bindtap="addRow" style="height: 40px; font-size: 15px">＋ 添加一种材料</view>
     </view>
   </view>
   <view class="sheet-foot">
     <view class="btn {{uploading?'disable':''}}" bindtap="saveDish">{{uploading ? '上传中…' : '保存菜品'}}</view>
   </view>
+</view>
+
+<!-- ============ 选择材料（按分类） ============ -->
+<view class="mask cat-mask" wx:if="{{matPickerShow}}" bindtap="closeMatPicker"></view>
+<view class="catsheet" wx:if="{{matPickerShow}}" catchtap="noop">
+  <view class="grab"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">选择材料</text>
+    <view class="btn ghost small" bindtap="closeMatPicker">关闭</view>
+  </view>
+
+  <scroll-view scroll-x class="cat-tabs" enhanced show-scrollbar="{{false}}">
+    <view class="cat-tab {{matCat === c.cat ? 'on' : ''}}"
+          wx:for="{{pickCats}}" wx:for-item="c" wx:key="cat"
+          data-cat="{{c.cat}}" bindtap="switchMatCat">{{c.cat}}</view>
+  </scroll-view>
+
+  <scroll-view scroll-y class="cat-body">
+    <view class="cat-grid">
+      <view class="cat-cell" wx:for="{{pickItems}}" wx:key="name"
+            data-name="{{item.name}}" bindtap="selectMat"
+            hover-class="cat-cell-hover" hover-stay-time="60">
+        <image wx:if="{{item.i}}" class="cat-img" src="{{item.i}}" mode="aspectFill" />
+        <view wx:else class="cat-img cat-ph">{{item.ch}}</view>
+        <text class="cat-nm">{{item.name}}</text>
+      </view>
+    </view>
+    <view class="cat-empty" wx:if="{{!pickItems.length}}">该分类下还没有材料</view>
+  </scroll-view>
 </view>
 
 <!-- ============ 新增材料 ============ -->
