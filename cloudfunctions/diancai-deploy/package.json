@@ -1,0 +1,9 @@
+{
+  "name": "diancai",
+  "version": "2.0.0",
+  "description": "家里的点菜本 —— 数据同步云函数（CloudBase 云函数 V2 / PG 模式）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^4.2.3"
+  }
+}

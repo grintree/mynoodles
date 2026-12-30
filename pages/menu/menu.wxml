@@ -1,0 +1,134 @@
+<!-- ================= 点菜 ================= -->
+<view class="menu-wrap">
+
+  <view class="search">
+    <image class="search-ic" src="/img/icon/search.png" mode="aspectFit" />
+    <input class="search-input" value="{{q}}" placeholder="搜菜名或材料，如 土豆"
+           placeholder-class="ph" confirm-type="search" bindinput="onSearch" />
+  </view>
+
+  <scroll-view class="chips" scroll-x="true">
+    <view class="chip {{cat===item.key?'on':''}}" wx:for="{{chips}}" wx:key="key"
+          data-key="{{item.key}}" bindtap="onCat">{{item.label}}</view>
+  </scroll-view>
+
+  <view class="grid" wx:if="{{list.length}}">
+    <view class="dish" wx:for="{{list}}" wx:key="id">
+      <image class="pic" src="{{item.img}}" mode="aspectFill" data-id="{{item.id}}" bindtap="openDish" />
+      <view class="info" data-id="{{item.id}}" bindtap="openDish">
+        <view class="dname">{{item.name}}</view>
+        <view class="mat">
+          <block wx:if="{{item.matCount}}">
+            <view class="mi" wx:for="{{item.mats}}" wx:for-item="m" wx:for-index="mi" wx:key="n">
+              <image class="mi-i" src="{{m.i}}" mode="aspectFill" /><text>{{m.n}}</text>
+            </view>
+            <text class="mi more" wx:if="{{item.more}}">{{item.more}}</text>
+          </block>
+          <text class="mi" wx:else>无材料</text>
+        </view>
+        <view class="tag {{item.tagClass}}">{{item.typeText}}</view>
+      </view>
+      <view class="step">
+        <view class="sbtn ghost" wx:if="{{item.count>0}}" data-id="{{item.id}}" catchtap="minus">−</view>
+        <text class="sbtn-q" wx:if="{{item.count>0}}">{{item.count}}</text>
+        <view class="sbtn" data-id="{{item.id}}" catchtap="add">＋</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <view class="empty-big">🍽</view>
+    <view>还没有这类菜</view>
+    <view>去「管理」里加一道</view>
+  </view>
+
+</view>
+
+<!-- ================= 底部合计条 ================= -->
+<view class="bottombar">
+  <view class="sum">
+    <text class="sum-b">{{sumText}}</text>
+    <text class="sum-h">{{sumHint}}</text>
+  </view>
+  <view class="btn {{cartCount?'':'disable'}}" bindtap="openCart">查看购物车</view>
+</view>
+
+<!-- ================= 购物车弹层 ================= -->
+<view class="mask" wx:if="{{sheet==='cart'}}" bindtap="closeSheet"></view>
+<view class="sheet {{sheet==='cart'?'':'hide'}}" catchtap="noop">
+  <view class="grab"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">购物车</text>
+    <view class="btn ghost small" bindtap="clearCart">清空</view>
+  </view>
+  <view class="sheet-body">
+    <block wx:if="{{cartRows.length}}">
+      <view class="row" wx:for="{{cartRows}}" wx:key="id">
+        <image class="row-thumb" src="{{item.img}}" mode="aspectFill" />
+        <view class="row-g">
+          <view class="row-n">{{item.name}}</view>
+          <view class="row-m">{{item.sub}}</view>
+          <view class="matline">
+            <view class="mi" wx:for="{{item.mats}}" wx:for-item="m" wx:for-index="mi" wx:key="n">
+              <image class="mi-i" src="{{m.i}}" mode="aspectFill" /><text>{{m.n}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="stepper">
+          <view class="sbtn ghost" data-id="{{item.id}}" catchtap="minus">−</view>
+          <text class="sbtn-q">{{item.qty}}</text>
+          <view class="sbtn" data-id="{{item.id}}" catchtap="add">＋</view>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>
+      <view class="empty-big">🧺</view>
+      购物车是空的
+    </view>
+  </view>
+  <view class="sheet-foot">
+    <view class="field">
+      <text class="field-label">备注（可选）</text>
+      <input class="field-input" value="{{note}}" placeholder="少盐 / 不要辣"
+             placeholder-class="ph" bindinput="onNote" />
+    </view>
+    <view class="btn {{cartTotal?'':'disable'}}" bindtap="submit">
+      {{cartTotal ? '提交订单 · 共 ' + cartTotal + ' 份' : '提交订单'}}
+    </view>
+  </view>
+</view>
+
+<!-- ================= 菜品详情弹层 ================= -->
+<view class="mask" wx:if="{{sheet==='dish'}}" bindtap="closeSheet"></view>
+<view class="sheet {{sheet==='dish'?'':'hide'}}" catchtap="noop">
+  <view class="grab"></view>
+  <view class="sheet-body" wx:if="{{detail}}" style="padding-top:0">
+    <image class="detail-pic" src="{{detail.img}}" mode="aspectFill" />
+    <view class="detail-head">
+      <view class="detail-title">
+        <text class="detail-name">{{detail.name}}</text>
+        <view class="tag {{detail.tagClass}}">{{detail.typeText}}</view>
+      </view>
+      <view class="hintline">这道的材料按「1 份」列出，下单会按份数自动乘算合并</view>
+    </view>
+    <view class="card">
+      <view class="card-title">材料（{{detail.lines.length}}）</view>
+      <block wx:if="{{detail.lines.length}}">
+        <view class="ingline" wx:for="{{detail.lines}}" wx:key="n">
+          <image class="ing-ic" src="{{item.i}}" mode="aspectFill" />
+          <text class="ing-nm">{{item.n}}</text>
+          <text class="ing-qt">{{item.qt}}</text>
+        </view>
+      </block>
+      <view class="hintline" wx:else>这道菜没有配材料</view>
+    </view>
+    <view class="detail-acts">
+      <view class="btn ghost detail-minus" wx:if="{{detail.count>0}}" data-id="{{detail.id}}" bindtap="minus">−1 份</view>
+      <view class="btn detail-add" data-id="{{detail.id}}" bindtap="add">
+        加入购物车{{detail.count ? '（已有 ' + detail.count + ' 份）' : ''}}
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="toast" wx:if="{{toastOn}}">{{toastMsg}}</view>

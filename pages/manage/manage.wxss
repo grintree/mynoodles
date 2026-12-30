@@ -1,0 +1,202 @@
+.wrap {
+  padding: 24rpx 30rpx 60rpx;
+}
+
+.card {
+  padding: 26rpx 26rpx 22rpx;
+}
+
+/* 卡片右上角 ＋ */
+.addbtn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 999rpx;
+  background: #FBF7F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addbtn-ic {
+  width: 26rpx;
+  height: 26rpx;
+}
+
+/* ---------- 卡片内搜索 ---------- */
+.msearch {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  height: 66rpx;
+  background: #FBF7F5;
+  border-radius: 16rpx;
+  padding: 0 18rpx;
+  margin-bottom: 12rpx;
+}
+
+.msearch-ic {
+  width: 26rpx;
+  height: 26rpx;
+  flex: none;
+}
+
+.msearch-input {
+  flex: 1;
+  height: 66rpx;
+  line-height: 66rpx;
+  font-size: 26rpx;
+}
+
+.msearch-clear {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 999rpx;
+  background: #E3D8D2;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1;
+}
+
+/* ---------- 分类分组 ---------- */
+.grp {
+  margin-top: 6rpx;
+}
+
+.grp-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  height: 76rpx;
+  padding: 0 6rpx;
+  border-bottom: 2rpx solid #F6F0EC;
+}
+
+.grp-arrow {
+  font-size: 28rpx;
+  color: #B7A9A1;
+  width: 24rpx;
+  flex: none;
+  transition: transform 0.18s;
+}
+
+.grp-arrow.open {
+  transform: rotate(90deg);
+  color: #C0573C;
+}
+
+.grp-name {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.grp-count {
+  font-size: 24rpx;
+  color: #8A7C74;
+  background: #FBF7F5;
+  border-radius: 999rpx;
+  padding: 2rpx 16rpx;
+  flex: none;
+}
+
+/* 分组内容与组标题之间留一点呼吸 */
+.grp .row.flat {
+  margin-top: 12rpx;
+}
+
+.delbtn {
+  flex: none;
+  height: 52rpx;
+  padding: 0 20rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  color: #C0573C;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 0 0 2rpx #C0573C inset;
+}
+
+.mat-del.tiny {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+}
+
+.full {
+  width: 100%;
+  margin-bottom: 40rpx;
+}
+
+/* 必填红星 */
+.req {
+  color: #C0573C;
+  margin-left: 6rpx;
+}
+
+/* 图片上传框（菜品封面 / 材料图标） */
+.upbox {
+  position: relative;
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 22rpx;
+  overflow: hidden;
+  background: #FBF7F5;
+  border: 2rpx dashed #D8C9C1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upbox.ing-up {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 26rpx;
+}
+
+.up-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.up-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  color: #B7A9A1;
+  font-size: 24rpx;
+}
+
+.up-cam {
+  font-size: 48rpx;
+  line-height: 1;
+}
+
+.ing-up .up-cam {
+  font-size: 40rpx;
+}
+
+.up-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.flex1 {
+  flex: 1;
+  min-width: 0;
+}

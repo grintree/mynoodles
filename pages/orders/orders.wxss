@@ -1,0 +1,80 @@
+.wrap {
+  padding: 24rpx 30rpx 60rpx;
+}
+
+.subbar {
+  font-size: 22rpx;
+  color: #8A7C74;
+  margin-bottom: 20rpx;
+}
+
+.order {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(60, 40, 30, 0.06);
+}
+
+.otop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16rpx;
+}
+
+.ono {
+  font-size: 24rpx;
+  color: #8A7C74;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.otime {
+  font-size: 22rpx;
+  color: #8A7C74;
+  flex: none;
+}
+
+.othumbs {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 20rpx;
+  flex-wrap: wrap;
+}
+
+.othumb {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 20rpx;
+  background: #FBF7F5;
+}
+
+.odishes {
+  font-size: 26rpx;
+  margin-top: 18rpx;
+  line-height: 1.6;
+}
+
+.ofoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx dashed #EFE7E2;
+}
+
+.ocnt {
+  font-size: 22rpx;
+  color: #8A7C74;
+}
+
+.oacts {
+  display: flex;
+  gap: 16rpx;
+}
+
+.empty-btn {
+  margin: 40rpx auto 0;
+  width: 240rpx;
+}

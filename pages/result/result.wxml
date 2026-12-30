@@ -1,0 +1,66 @@
+<view class="wrap" wx:if="{{order}}">
+
+  <view class="head">
+    <view class="h-title">备菜清单</view>
+    <view class="h-sub">{{order.no}} · {{order.time}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">本次菜品（{{count}} 份）</view>
+    <view class="li" wx:for="{{items}}" wx:key="name">
+      <view class="li-l">
+        <text class="li-n">{{item.name}}</text>
+        <text class="li-t">{{item.typeText}}</text>
+      </view>
+      <text class="li-b">×{{item.qty}}</text>
+    </view>
+    <view class="hintline" wx:if="{{order.note}}" style="margin-top:16rpx">备注：{{order.note}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">需要采购（{{buyCount}} 项）</view>
+    <block wx:for="{{groups}}" wx:key="cat" wx:for-item="g">
+      <view class="gk">{{g.cat}}</view>
+      <view class="ingline" wx:for="{{g.lines}}" wx:key="name">
+        <image class="ing-ic" src="{{item.icon}}" mode="aspectFill" />
+        <text class="ing-nm">{{item.name}}</text>
+        <text class="ing-qt">{{item.qt}}</text>
+      </view>
+    </block>
+    <view class="hintline" style="margin-top:16rpx">同名同单位已自动合并；不同单位分开展示，不会相加</view>
+  </view>
+
+  <view class="acts">
+    <view class="btn ghost half" bindtap="makeShare">分享采购单</view>
+    <view class="btn half" bindtap="goMenu">继续点菜</view>
+  </view>
+
+</view>
+
+<view class="empty" wx:else>
+  <view class="empty-big">🧾</view>
+  <view>没找到这一单</view>
+  <view class="btn ghost empty-btn" bindtap="goMenu">回到点菜</view>
+</view>
+
+<!-- ================= 采购单图片 ================= -->
+<view class="mask" wx:if="{{shareSheet}}" bindtap="closeShare"></view>
+<view class="sheet {{shareSheet?'':'hide'}}" catchtap="noop">
+  <view class="grab"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">采购单图片</text>
+    <view class="btn ghost small" bindtap="closeShare">关闭</view>
+  </view>
+  <view class="sheet-body">
+    <view class="hintline" style="margin-bottom:16rpx">下面这张就是能发到微信的图片，内容多也不会被截断，点一下可以放大看</view>
+    <image class="share-img" src="{{shareImg}}" mode="widthFix" bindtap="previewImg" />
+  </view>
+  <view class="sheet-foot">
+    <view class="btn" bindtap="saveImg" style="margin-top: 5px; margin-bottom: 20px">保存到相册</view>
+    <button class="btn sharebtn" open-type="share" style="margin-bottom: 30px">转发给家人</button>
+  </view>
+</view>
+
+<!-- 离屏画布：只用来生成长图 -->
+<canvas type="2d" id="shareCanvas" class="off-canvas"
+        style="width:{{canvasW}}px;height:{{canvasH}}px"></canvas>

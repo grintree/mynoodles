@@ -1,0 +1,36 @@
+<view class="wrap">
+
+  <view class="subbar" wx:if="{{sub}}">{{sub}} · 云端互通</view>
+
+  <block wx:if="{{list.length}}">
+    <view class="order" wx:for="{{list}}" wx:key="no">
+      <view class="otop">
+        <text class="ono">{{item.no}}</text>
+        <text class="otime">{{item.time}}</text>
+      </view>
+
+      <view class="othumbs">
+        <image class="othumb" wx:for="{{item.thumbs}}" wx:for-item="t" wx:key="idx" src="{{t.i}}" mode="aspectFill" />
+      </view>
+
+      <view class="odishes">{{item.dishes}}</view>
+      <view class="hintline" wx:if="{{item.note}}" style="margin-top:8rpx">备注：{{item.note}}</view>
+
+      <view class="ofoot">
+        <text class="ocnt">{{item.countText}}</text>
+        <view class="oacts">
+          <view class="btn ghost small" data-no="{{item.no}}" bindtap="openShare">采购单</view>
+          <view class="btn ghost small" data-no="{{item.no}}" bindtap="del">删除</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:else>
+    <view class="empty-big">🧾</view>
+    <view>还没有订单</view>
+    <view>去点两道菜吧</view>
+    <view class="btn ghost empty-btn" bindtap="goMenu">去点菜</view>
+  </view>
+
+</view>

@@ -1,0 +1,13 @@
+{
+  "envId": "give-me-delicious-d6d9fg319756fb",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    {
+      "name": "diancai",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 10,
+      "installDependency": true
+    }
+  ]
+}

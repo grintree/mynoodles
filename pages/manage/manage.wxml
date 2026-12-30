@@ -1,0 +1,214 @@
+<view class="wrap">
+
+  <!-- ============ 菜品（按分类折叠） ============ -->
+  <view class="card">
+    <view class="card-title">
+      <text>菜品（{{dishCount}}）</text>
+      <view class="addbtn" bindtap="newDish">
+        <image class="addbtn-ic" src="/img/icon/plus.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="msearch">
+      <image class="msearch-ic" src="/img/icon/search.png" mode="aspectFit" />
+      <input class="msearch-input" value="{{dishQ}}" placeholder="搜菜名或材料"
+             placeholder-class="ph" confirm-type="search" bindinput="onDishQ" />
+      <view class="msearch-clear" wx:if="{{dishQ}}" bindtap="clearDishQ">×</view>
+    </view>
+
+    <block wx:if="{{dishGroups.length}}">
+      <view class="grp" wx:for="{{dishGroups}}" wx:key="key">
+        <view class="grp-head" data-key="{{item.key}}" bindtap="toggleDishGroup">
+          <text class="grp-arrow {{item.open?'open':''}}">›</text>
+          <text class="grp-name">{{item.label}}</text>
+          <text class="grp-count">{{item.count}}</text>
+        </view>
+
+        <block wx:if="{{item.open}}">
+          <view class="row flat" wx:for="{{item.items}}" wx:for-item="d" wx:key="id">
+            <image class="row-thumb" src="{{d.img}}" mode="aspectFill" />
+            <view class="row-g">
+              <view class="row-n">{{d.name}}</view>
+              <view class="row-m">{{d.sub}}</view>
+              <view class="matline">
+                <view class="mi" wx:for="{{d.mats}}" wx:for-item="m" wx:for-index="mi" wx:key="n">
+                  <image class="mi-i" src="{{m.i}}" mode="aspectFill" /><text>{{m.n}}</text>
+                </view>
+                <text class="mi" wx:if="{{!d.mats.length}}">无材料</text>
+              </view>
+            </view>
+            <view class="delbtn" data-id="{{d.id}}" bindtap="delDish">删除</view>
+          </view>
+        </block>
+      </view>
+    </block>
+
+    <view class="hintline" wx:else>{{dishQ ? '没搜到相关菜品' : '还没有菜品'}}</view>
+
+    <view class="hintline" wx:if="{{dishGroups.length && dishQ}}">搜到 {{dishHit}} 道菜</view>
+  </view>
+
+  <!-- ============ 材料库（按分类折叠） ============ -->
+  <view class="card">
+    <view class="card-title">
+      <text>材料库（{{libCount}}）</text>
+      <view class="addbtn" bindtap="newIng">
+        <image class="addbtn-ic" src="/img/icon/plus.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="msearch">
+      <image class="msearch-ic" src="/img/icon/search.png" mode="aspectFit" />
+      <input class="msearch-input" value="{{libQ}}" placeholder="搜材料名"
+             placeholder-class="ph" confirm-type="search" bindinput="onLibQ" />
+      <view class="msearch-clear" wx:if="{{libQ}}" bindtap="clearLibQ">×</view>
+    </view>
+
+    <view class="hintline" wx:if="{{!libQ}}" style="margin-bottom:12rpx">删材料不影响已有菜品与历史订单</view>
+
+    <block wx:if="{{libGroups.length}}">
+      <view class="grp" wx:for="{{libGroups}}" wx:key="cat">
+        <view class="grp-head" data-cat="{{item.cat}}" bindtap="toggleLibGroup">
+          <text class="grp-arrow {{item.open?'open':''}}">›</text>
+          <text class="grp-name">{{item.cat}}</text>
+          <text class="grp-count">{{item.count}}</text>
+        </view>
+
+        <block wx:if="{{item.open}}">
+          <view class="ingline" wx:for="{{item.items}}" wx:for-item="g" wx:key="name">
+            <image class="ing-ic" src="{{g.i}}" mode="aspectFill" />
+            <text class="ing-nm">{{g.name}}</text>
+            <text class="ing-dim">默认 {{g.unit}}</text>
+            <view class="mat-del tiny" data-name="{{g.name}}" bindtap="delIng">×</view>
+          </view>
+        </block>
+      </view>
+    </block>
+
+    <view class="hintline" wx:else>{{libQ ? '没搜到这个材料' : '还没有材料'}}</view>
+
+    <view class="hintline" wx:if="{{libGroups.length && libQ}}">搜到 {{libHit}} 种材料</view>
+  </view>
+
+  <view class="btn ghost full" bindtap="resetAll">恢复初始数据</view>
+
+</view>
+
+<!-- ============ 新增菜品 ============ -->
+<view class="mask" wx:if="{{sheet==='dish'}}" bindtap="closeSheet"></view>
+<view class="sheet {{sheet==='dish'?'':'hide'}}" catchtap="noop">
+  <view class="grab"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">新增菜品</text>
+    <view class="btn ghost small" bindtap="closeSheet">取消</view>
+  </view>
+  <view class="sheet-body">
+    <view class="field">
+      <text class="field-label">菜品封面<text class="req">*</text></text>
+      <view class="upbox dish-up" bindtap="chooseDishImg">
+        <block wx:if="{{dishImg}}">
+          <image class="up-img" src="{{dishImg}}" mode="aspectFill" />
+          <view class="up-mask">点击更换</view>
+        </block>
+        <view wx:else class="up-ph">
+          <text class="up-cam">📷</text>
+          <text class="up-tx">上传封面图</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">菜名</text>
+      <input class="field-input" value="{{dishName}}" placeholder="如 青椒炒蛋"
+             placeholder-class="ph" bindinput="onDishName" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">类型</text>
+      <picker mode="selector" range="{{typeLabels}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-box">
+          <text>{{typeLabels[typeIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">材料（用量留空 = 适量）</text>
+      <view class="matrow" wx:for="{{rows}}" wx:key="k">
+        <image class="mat-ic" src="{{item.icon}}" mode="aspectFit" />
+        <picker class="mat-picker" mode="selector" range="{{libNames}}" value="{{item.idx}}"
+                data-idx="{{index}}" bindchange="onMatChange">
+          <view class="mat-name">{{item.name}}</view>
+          <text class="picker-arrow">▾</text>
+        </picker>
+        <view class="qwrap">
+          <input class="qwrap-input" type="digit" value="{{item.qty}}" data-idx="{{index}}"
+                 bindinput="onQtyInput" placeholder="用量" placeholder-class="ph" />
+          <text class="qwrap-unit">{{item.unit}}</text>
+        </view>
+        <view class="mat-del" data-idx="{{index}}" bindtap="delRow">×</view>
+      </view>
+      <view class="btn ghost small" bindtap="addRow">＋ 添加一行</view>
+    </view>
+  </view>
+  <view class="sheet-foot">
+    <view class="btn {{uploading?'disable':''}}" bindtap="saveDish">{{uploading ? '上传中…' : '保存菜品'}}</view>
+  </view>
+</view>
+
+<!-- ============ 新增材料 ============ -->
+<view class="mask" wx:if="{{sheet==='ing'}}" bindtap="closeSheet"></view>
+<view class="sheet {{sheet==='ing'?'':'hide'}}" catchtap="noop">
+  <view class="grab"></view>
+  <view class="sheet-head">
+    <text class="sheet-title">新增材料</text>
+    <view class="btn ghost small" bindtap="closeSheet">取消</view>
+  </view>
+  <view class="sheet-body">
+    <view class="field">
+      <text class="field-label">材料名</text>
+      <input class="field-input" value="{{ingName}}" placeholder="如 青椒"
+             placeholder-class="ph" bindinput="onIngName" />
+    </view>
+
+    <view class="field">
+      <text class="field-label">材料图标<text class="req">*</text></text>
+      <view class="upbox ing-up" bindtap="chooseIngImg">
+        <block wx:if="{{ingImg}}">
+          <image class="up-img" src="{{ingImg}}" mode="aspectFill" />
+          <view class="up-mask">点击更换</view>
+        </block>
+        <view wx:else class="up-ph">
+          <text class="up-cam">📷</text>
+          <text class="up-tx">上传图标</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">分类</text>
+      <picker mode="selector" range="{{cats}}" value="{{catIndex}}" bindchange="onCatChange">
+        <view class="picker-box">
+          <text>{{cats[catIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">默认单位</text>
+      <picker mode="selector" range="{{units}}" value="{{unitIndex}}" bindchange="onUnitChange">
+        <view class="picker-box">
+          <text>{{units[unitIndex]}}</text>
+          <text class="picker-arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+  <view class="sheet-foot">
+    <view class="btn {{uploading?'disable':''}}" bindtap="saveIng">{{uploading ? '上传中…' : '保存材料'}}</view>
+  </view>
+</view>
+
+<view class="toast" wx:if="{{toastOn}}">{{toastMsg}}</view>

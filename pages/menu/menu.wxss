@@ -1,0 +1,212 @@
+.menu-wrap {
+  padding: 0 30rpx 280rpx;
+}
+
+/* ---------- 搜索 ---------- */
+.search {
+  height: 74rpx;
+  margin: 20rpx 0 18rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 0 24rpx;
+  box-shadow: 0 2rpx 4rpx rgba(60, 40, 30, 0.05);
+}
+
+.search-ic {
+  width: 32rpx;
+  height: 32rpx;
+  flex: none;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  height: 74rpx;
+  line-height: 74rpx;
+}
+
+.ph {
+  color: #B7A9A1;
+}
+
+/* ---------- 分类 ---------- */
+.chips {
+  margin: 0 -30rpx;
+  padding: 0 30rpx 24rpx;
+  white-space: nowrap;
+  width: 750rpx;
+  height: 82rpx;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 58rpx;
+  padding: 0 28rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #EFE7E2;
+  font-size: 26rpx;
+  color: #5C5149;
+  vertical-align: top;
+}
+
+.chip.on {
+  background: #C0573C;
+  border-color: #C0573C;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ---------- 菜品网格 ---------- */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.dish {
+  width: 333rpx;
+  margin-bottom: 24rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 2rpx 6rpx rgba(60, 40, 30, 0.06);
+}
+
+.pic {
+  width: 333rpx;
+  height: 333rpx;
+  display: block;
+  background: #FFFFFF;
+}
+
+.info {
+  padding: 16rpx 20rpx 22rpx;
+}
+
+.dname {
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.25;
+  height: 70rpx;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mat {
+  font-size: 22rpx;
+  color: #8A7C74;
+  margin-top: 8rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-right: 96rpx;
+}
+
+.mi.more {
+  font-size: 22rpx;
+  color: #8A7C74;
+}
+
+.step {
+  position: absolute;
+  right: 16rpx;
+  bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+/* ---------- 底部合计条 ---------- */
+.bottombar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 24rpx;
+  height: 108rpx;
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  box-shadow: 0 12rpx 40rpx rgba(60, 40, 30, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 0 24rpx;
+  z-index: 100;
+}
+
+.sum {
+  flex: 1;
+  min-width: 0;
+}
+
+.sum-b {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sum-h {
+  display: block;
+  font-size: 22rpx;
+  color: #8A7C74;
+  margin-top: 4rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 详情弹层 ---------- */
+.detail-pic {
+  width: 100%;
+  height: 620rpx;
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  display: block;
+}
+
+.detail-head {
+  padding: 24rpx 4rpx 8rpx;
+}
+
+.detail-title {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.detail-name {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.detail-head .tag {
+  margin-top: 0;
+}
+
+.detail-acts {
+  display: flex;
+  gap: 16rpx;
+  padding-bottom: 30rpx;
+}
+
+.detail-minus {
+  width: 210rpx;
+  flex: none;
+}
+
+.detail-add {
+  flex: 1;
+}

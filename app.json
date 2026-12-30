@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/random/random",
+    "pages/orders/orders",
+    "pages/manage/manage",
+    "pages/result/result"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAF7F5",
+    "navigationBarTitleText": "点菜",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF7F5",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9A8D85",
+    "selectedColor": "#C0573C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "点菜",
+        "iconPath": "img/icon/menu.png",
+        "selectedIconPath": "img/icon/menu-on.png"
+      },
+      {
+        "pagePath": "pages/random/random",
+        "text": "随机",
+        "iconPath": "img/icon/random.png",
+        "selectedIconPath": "img/icon/random-on.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "img/icon/orders.png",
+        "selectedIconPath": "img/icon/orders-on.png"
+      },
+      {
+        "pagePath": "pages/manage/manage",
+        "text": "管理",
+        "iconPath": "img/icon/manage.png",
+        "selectedIconPath": "img/icon/manage-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

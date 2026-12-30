@@ -1,0 +1,53 @@
+<view class="wrap">
+
+  <!-- 今日建议 -->
+  <view class="suggest">
+    <view class="lab">今日膳食建议</view>
+    <view class="big">{{dailyNames}}</view>
+    <view class="meta">{{dailyMeta}}</view>
+    <view class="acts">
+      <view class="sbtn-white" bindtap="dailyAdd">全部加入购物车</view>
+      <view class="sbtn-line" bindtap="dailyReroll">换一批</view>
+    </view>
+  </view>
+
+  <!-- 规则卡 -->
+  <view class="rule" wx:for="{{rules}}" wx:key="key" data-rule="{{item.key}}" bindtap="onRule">
+    <view class="rule-ic">{{item.badge}}</view>
+    <view class="rule-g">
+      <view class="rule-t">{{item.title}}</view>
+      <view class="rule-s">{{item.sub}}</view>
+    </view>
+    <text class="rule-arrow">›</text>
+  </view>
+
+  <!-- 主食开关 -->
+  <view class="switch">
+    <view class="switch-g">
+      <view class="switch-t">搭配主食</view>
+      <view class="switch-s">从主食里再随机一道</view>
+    </view>
+    <view class="toggle {{staple?'on':''}}" bindtap="onToggleStaple"><view class="knob"></view></view>
+  </view>
+
+  <!-- 随机结果 -->
+  <view class="card" wx:if="{{result.length}}">
+    <view class="card-title">随机结果（{{result.length}} 道）</view>
+    <view class="row flat" wx:for="{{result}}" wx:key="id">
+      <image class="row-thumb" src="{{item.img}}" mode="aspectFill" />
+      <view class="row-g">
+        <view class="row-n">{{item.name}}</view>
+        <view class="row-m">{{item.typeText}}</view>
+      </view>
+    </view>
+    <view class="acts2">
+      <view class="btn ghost half" bindtap="reroll">重新随机</view>
+      <view class="btn half" bindtap="randomAddAll">全部加入</view>
+    </view>
+  </view>
+
+  <view class="hintline tip">随机只在本机算，不会联网，也不会重复同一道菜</view>
+
+</view>
+
+<view class="toast" wx:if="{{toastOn}}">{{toastMsg}}</view>
