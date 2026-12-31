@@ -16,7 +16,37 @@ Page({
     note: '',
     detail: null,
     toastMsg: '',
-    toastOn: false
+    toastOn: false,
+    showTop: false
+  },
+
+  onLoad() {
+    // 用 rpx 换算阈值：下滑约 700rpx 出现，回退到 620rpx 内隐藏（滞回，防临界抖动）
+    let width = 375;
+    try {
+      width = wx.getSystemInfoSync().windowWidth || 375;
+    } catch (e) {}
+    const rpx = width / 750;
+    this.topShowAt = 700 * rpx;
+    this.topHideAt = 620 * rpx;
+    this.topShown = false;
+  },
+
+  onPageScroll(e) {
+    const st = (e && e.scrollTop) || 0;
+    let next = this.topShown;
+    if (!next && st > this.topShowAt) next = true;
+    else if (next && st < this.topHideAt) next = false;
+    if (next !== this.topShown) {
+      this.topShown = next;
+      this.setData({ showTop: next });
+    }
+  },
+
+  backToTop() {
+    this.topShown = false;
+    this.setData({ showTop: false });
+    wx.pageScrollTo({ scrollTop: 0, duration: 280 });
   },
 
   onShow() {

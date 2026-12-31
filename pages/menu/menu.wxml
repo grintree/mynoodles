@@ -53,6 +53,12 @@
   <view class="btn {{cartCount?'':'disable'}}" bindtap="openCart">查看购物车</view>
 </view>
 
+<!-- ================= 回到顶部 ================= -->
+<view class="totop {{showTop ? 'show' : ''}}" bindtap="backToTop"
+      hover-class="totop-hover" hover-stay-time="60">
+  <text class="totop-arrow">↑</text>
+</view>
+
 <!-- ================= 购物车弹层 ================= -->
 <view class="mask" wx:if="{{sheet==='cart'}}" bindtap="closeSheet"></view>
 <view class="sheet {{sheet==='cart'?'':'hide'}}" catchtap="noop">

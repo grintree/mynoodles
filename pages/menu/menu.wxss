@@ -210,3 +210,41 @@
 .detail-add {
   flex: 1;
 }
+
+/* ---------- 回到顶部 ---------- */
+.totop {
+  position: fixed;
+  right: 28rpx;
+  bottom: 158rpx; /* 让开底部合计条（24 + 108rpx） */
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(60, 40, 30, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90; /* 低于合计条(100)和弹层遮罩(200)，弹层打开时被盖住 */
+  opacity: 0;
+  transform: translateY(24rpx) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.totop.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.totop-hover {
+  background: #F6EDE9;
+}
+
+.totop-arrow {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #C0573C;
+  line-height: 1;
+  margin-top: -6rpx;
+}
