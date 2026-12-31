@@ -67,6 +67,7 @@ function seedState() {
     daily: null,
     delDish: {}, // 删除墓碑：菜品 id -> 删除时间，防止别的手机上旧数据把它复活
     delLib: {}, // 删除墓碑：材料名 -> 删除时间
+    delOrder: {}, // 删除墓碑：订单单号 no -> 删除时间，防止已删订单被云端合并回来
     resetAt: 0, // 上次「恢复初始数据」的时间，云端据此整体覆盖
     updatedAt: 0,
     rev: 0
@@ -111,6 +112,7 @@ function load() {
   if (!state.cat) state.cat = 'all';
   if (!state.delDish) state.delDish = {};
   if (!state.delLib) state.delLib = {};
+  if (!state.delOrder) state.delOrder = {};
   if (typeof state.resetAt !== 'number') state.resetAt = 0;
   if (typeof state.updatedAt !== 'number') state.updatedAt = 0;
   if (typeof state.rev !== 'number') state.rev = 0;
@@ -176,6 +178,7 @@ function cloudPayload() {
     daily: st.daily,
     delDish: st.delDish,
     delLib: st.delLib,
+    delOrder: st.delOrder,
     resetAt: st.resetAt,
     updatedAt: st.updatedAt
   };
@@ -195,6 +198,7 @@ function applyRemote(remote, rev) {
     daily: remote.daily || null,
     delDish: remote.delDish || {},
     delLib: remote.delLib || {},
+    delOrder: remote.delOrder || {},
     resetAt: Number(remote.resetAt) || 0,
     updatedAt: Number(remote.updatedAt) || 0,
     rev: Number(rev) || 0,

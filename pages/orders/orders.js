@@ -91,6 +91,9 @@ Page({
         st.orders = st.orders.filter(function (o) {
           return o.no !== no;
         });
+        // 删除墓碑：否则云端/另一台手机上的旧订单会在合并时把它带回来
+        if (!st.delOrder) st.delOrder = {};
+        st.delOrder[no] = Date.now();
         store.save();
         that.refresh();
       }

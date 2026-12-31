@@ -141,6 +141,25 @@ function names(st) {
   await sleep(200);
   ok('B 上这道菜消失了', names(B.store.get()).indexOf('手撕包菜') < 0, names(B.store.get()));
 
+  console.log('\n[5b] 手机A 删订单 → 自己不复活，B 同步后也删除');
+  use(A);
+  const sAOrder = A.store.get();
+  ok('删除前 A 有 B001 这单', sAOrder.orders.some((o) => o.no === 'B001'), sAOrder.orders.map((o) => o.no));
+  sAOrder.orders = sAOrder.orders.filter((o) => o.no !== 'B001');
+  sAOrder.delOrder = sAOrder.delOrder || {};
+  sAOrder.delOrder.B001 = Date.now();
+  A.store.save();
+  await sleep(1500);
+  ok('A 删除后本地没有 B001', A.store.get().orders.some((o) => o.no === 'B001') === false);
+  await A.store.sync(); // 再拉一次云端合并结果，验证不会“一秒复活”
+  await sleep(300);
+  ok('A 同步后 B001 仍未复活', A.store.get().orders.some((o) => o.no === 'B001') === false, A.store.get().orders.map((o) => o.no));
+
+  use(B);
+  await B.store.sync();
+  await sleep(300);
+  ok('B 同步后 B001 也被删除', B.store.get().orders.some((o) => o.no === 'B001') === false, B.store.get().orders.map((o) => o.no));
+
   console.log('\n[6] 手机B 断网也能改，联网后补推');
   use(B);
   const goodCloud = global.wx.cloud;

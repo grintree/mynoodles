@@ -4,7 +4,7 @@
  * 把「云端已有」和「客户端上传」两份状态合成一份：
  *  - dishes 按 id 合并，同 id 以后上传的为准；删除时间晚于条目创建时间（at）的，合并后不再出现
  *  - lib 按 name 合并，同上（删了同名材料又加回来，新加的 at 更晚，能保留）
- *  - orders 按 no 合并，时间倒序，只留最近 ORDER_CAP 单
+ *  - orders 按 no 合并，时间倒序，只留最近 ORDER_CAP 单；delOrder 墓碑里的单号不再保留
  *  - staple / daily 以后上传的为准（daily 取更晚的那一天）
  *  - resetAt 大的赢：谁后点「恢复初始数据」，就整体用谁的数据，另一边的旧数据全部丢弃
  *  - 购物车 cart 不参与同步，由各手机自己保存
@@ -101,6 +101,7 @@ function sanitizeState(s) {
     daily: src.daily && src.daily.day ? { day: txt(src.daily.day, 10), ids: (Array.isArray(src.daily.ids) ? src.daily.ids : []).slice(0, 20).map(function (x) { return txt(x, 40); }) } : null,
     delDish: pickTs(src.delDish),
     delLib: pickTs(src.delLib),
+    delOrder: pickTs(src.delOrder),
     resetAt: toNum(src.resetAt),
     updatedAt: toNum(src.updatedAt)
   };
@@ -153,6 +154,7 @@ function merge(cur, inc, now) {
 
   const delDish = unionTs(cur2.delDish, inc2.delDish);
   const delLib = unionTs(cur2.delLib, inc2.delLib);
+  const delOrder = unionTs(cur2.delOrder, inc2.delOrder);
 
   const dishes = {};
   cur2.dishes.forEach(function (d) {
@@ -193,6 +195,11 @@ function merge(cur, inc, now) {
         return lib[name];
       }),
     orders: Object.keys(orders)
+      .filter(function (no) {
+        // 删除时间晚于下单时间才算删掉；订单号不会复用，正常恒为删除
+        const del = delOrder[no];
+        return !(del && del > (orders[no].ts || 0));
+      })
       .map(function (no) {
         return orders[no];
       })
@@ -204,6 +211,7 @@ function merge(cur, inc, now) {
     daily: pickDaily(cur2.daily, inc2.daily),
     delDish: pruneTs(delDish, clock),
     delLib: pruneTs(delLib, clock),
+    delOrder: pruneTs(delOrder, clock),
     resetAt: Math.max(cur2.resetAt, inc2.resetAt),
     updatedAt: Math.max(cur2.updatedAt, inc2.updatedAt)
   };

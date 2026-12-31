@@ -37,6 +37,7 @@ function base(extra) {
       daily: null,
       delDish: {},
       delLib: {},
+      delOrder: {},
       resetAt: 0,
       updatedAt: T - 100 * MIN
     },
@@ -186,6 +187,34 @@ console.log('\n[8] 体积超限时丢最旧订单');
   const size = Buffer.byteLength(JSON.stringify(r), 'utf8');
   ok('压到 20KB 以内', size <= 20 * 1024, size);
   ok('保留的是最新几单', r.orders[0].no === 'S199', r.orders[0] && r.orders[0].no);
+}
+
+console.log('\n[9] A 删了订单，B 拿旧订单再推，不能复活');
+{
+  const o1 = { no: 'O1', ts: T - 90 * MIN, note: '', items: [{ name: '可乐鸡翅', qty: 1, lines: [] }] };
+  const tomb = {};
+  tomb.O1 = T - 30 * MIN;
+
+  // 云端原本有 O1；A 推送“订单为空 + O1 删除墓碑”
+  const cloud1 = M.merge(
+    base({ orders: [o1], updatedAt: T - 60 * MIN }),
+    base({ orders: [], delOrder: tomb, updatedAt: T - 30 * MIN }),
+    T
+  );
+  ok('O1 被删掉', cloud1.orders.length === 0, cloud1.orders.map((o) => o.no));
+  ok('订单墓碑保留', !!cloud1.delOrder.O1, cloud1.delOrder);
+
+  // B 手里还有 O1 的旧数据，稍后推送
+  const cloud2 = M.merge(cloud1, base({ orders: [o1], updatedAt: T - 20 * MIN }), T);
+  ok('B 推送后 O1 依然不在', cloud2.orders.some((o) => o.no === 'O1') === false, cloud2.orders.map((o) => o.no));
+
+  // 墓碑在两台手机合并时取并集，不丢失
+  const cloud3 = M.merge(
+    base({ delOrder: { X: T - 10 * MIN } }),
+    base({ delOrder: { O1: T - 30 * MIN } }),
+    T
+  );
+  ok('不同订单的墓碑会合并', !!cloud3.delOrder.X && !!cloud3.delOrder.O1, cloud3.delOrder);
 }
 
 console.log('\n结果：' + pass + ' 通过 / ' + fail + ' 失败\n');
